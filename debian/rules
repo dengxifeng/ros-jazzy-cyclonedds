@@ -17,6 +17,7 @@ export PKG_CONFIG_PATH=/opt/ros/jazzy/lib/pkgconfig
 # Explicitly enable -DNDEBUG, see:
 # 	https://github.com/ros-infrastructure/bloom/issues/327
 export DEB_CXXFLAGS_MAINT_APPEND=-DNDEBUG
+export LD_LIBRARY_PATH=/opt/ros/jazzy/lib/$(shell dpkg-architecture -qDEB_HOST_MULTIARCH):/opt/ros/jazzy/lib
 ifneq ($(filter nocheck,$(DEB_BUILD_OPTIONS)),)
 	BUILD_TESTING_ARG=-DBUILD_TESTING=OFF
 endif
